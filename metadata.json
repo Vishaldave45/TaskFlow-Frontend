@@ -1,0 +1,6 @@
+{
+  "name": "TaskFlow - Project Dashboard",
+  "description": "A high-density engineering project dashboard and issue tracker featuring Google Docs integration, interactive controls, real-time activity feeds, telemetry metrics, and task specifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
