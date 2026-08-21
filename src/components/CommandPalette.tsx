@@ -104,6 +104,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         onClose();
       },
     },
+    {
+      id: 'act-nav-docs',
+      label: 'Go to Documentation & README',
+      icon: 'menu_book',
+      action: () => {
+        onNavigateTab('documentation');
+        onClose();
+      },
+    },
   ].filter((a) => a.label.toLowerCase().includes(q));
 
   return (
