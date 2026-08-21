@@ -67,7 +67,18 @@ export const googleSignIn = async (): Promise<{ user: User; accessToken: string 
     cachedAccessToken = credential.accessToken;
     return { user: result.user, accessToken: cachedAccessToken };
   } catch (error: any) {
-    console.error('Sign in error:', error);
+    // Normal cancellation by user - do not treat as breaking crash
+    if (
+      error?.code === 'auth/popup-closed-by-user' ||
+      error?.code === 'auth/cancelled-popup-request'
+    ) {
+      console.info('Google Sign-in popup was closed by user.');
+      return null;
+    }
+    if (error?.code === 'auth/popup-blocked') {
+      throw new Error('Sign-in popup was blocked by browser. Please allow popups for this site.');
+    }
+    console.warn('Sign in notification:', error?.message || error);
     throw error;
   } finally {
     isSigningIn = false;

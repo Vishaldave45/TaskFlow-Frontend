@@ -97,8 +97,14 @@ export const GoogleDocsView: React.FC = () => {
         await fetchLiveDocs(res.accessToken);
       }
     } catch (err: any) {
-      console.error('Google Sign-in failed', err);
-      setAuthError(err.message || 'Failed to authenticate with Google Docs');
+      if (
+        err?.code === 'auth/popup-closed-by-user' ||
+        err?.code === 'auth/cancelled-popup-request'
+      ) {
+        // User voluntarily dismissed popup, no error needed
+        return;
+      }
+      setAuthError(err?.message || 'Unable to complete Google authentication');
     } finally {
       setIsAuthLoading(false);
     }
