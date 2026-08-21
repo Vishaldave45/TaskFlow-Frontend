@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 
 export const DocumentationView: React.FC = () => {
-  const [activeSubTab, setActiveSubTab] = useState<'readme' | 'quickstart' | 'api-reference' | 'shortcuts' | 'architecture'>('readme');
+  const [activeSubTab, setActiveSubTab] = useState<'readme' | 'ui-showcase' | 'quickstart' | 'api-reference' | 'shortcuts' | 'architecture'>('readme');
+  const [selectedScreenPreview, setSelectedScreenPreview] = useState<'dashboard' | 'docs' | 'backlog' | 'task-detail'>('dashboard');
   const [selectedPkgManager, setSelectedPkgManager] = useState<'npm' | 'bun' | 'pnpm' | 'yarn'>('npm');
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [apiEndpointSelected, setApiEndpointSelected] = useState<string>('listDocs');
@@ -161,6 +162,7 @@ export const DocumentationView: React.FC = () => {
       <div className="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-3">
         {[
           { id: 'readme', label: '📄 Interactive README.md', badge: 'Standard' },
+          { id: 'ui-showcase', label: '📸 UI & Layout Showcase', badge: 'Wireframes & Screens' },
           { id: 'quickstart', label: '⚡ Interactive CLI & Setup', badge: 'Simulator' },
           { id: 'api-reference', label: '🌐 Workspace & REST APIs', badge: 'Live Test' },
           { id: 'architecture', label: '📐 Topology & Data Flow', badge: 'Spec' },
@@ -314,6 +316,362 @@ export const DocumentationView: React.FC = () => {
               <div className="pt-4 border-t border-white/10 flex justify-between items-center text-[10px] font-mono text-white/50">
                 <span>Compliant with standard Vite & Node.js</span>
                 <span className="text-[#FF4D00]">Root README: Present ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB: UI DESIGN & SCREENSHOT SHOWCASE */}
+      {activeSubTab === 'ui-showcase' && (
+        <div className="space-y-6 animate-fade-in">
+          {/* Top Switcher Ribbon */}
+          <div className="bg-[#111111] border border-white/10 p-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+              <div>
+                <div className="text-[9px] font-mono font-bold text-[#FF4D00] uppercase tracking-[0.25em] mb-1">
+                  LAYOUT ANATOMY & UI SCREENSHOTS
+                </div>
+                <h3 className="text-[22px] font-serif italic text-white">
+                  High-Fidelity Interface Wireframes & Previews
+                </h3>
+              </div>
+
+              {/* View Selectors */}
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { id: 'dashboard', label: '📊 Dashboard Bento', tag: 'Telemetry' },
+                  { id: 'docs', label: '📄 Docs RFC Hub', tag: 'Workspace' },
+                  { id: 'backlog', label: '📋 Backlog & Issues', tag: 'Kanban' },
+                  { id: 'task-detail', label: '🔍 Task Chrono Drawer', tag: 'Detail' },
+                ].map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => setSelectedScreenPreview(s.id as any)}
+                    className={`px-3 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider border transition-colors cursor-pointer interactive-btn ${
+                      selectedScreenPreview === s.id
+                        ? 'bg-[#FF4D00] text-white border-[#FF4D00]'
+                        : 'bg-white/5 text-white/60 border-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span>{s.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* SCREEN 1: DASHBOARD BENTO */}
+            {selectedScreenPreview === 'dashboard' && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="bg-[#090909] border border-white/15 p-4 rounded-sm">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-[10px] font-mono">
+                    <span className="text-[#FF4D00] font-bold uppercase">SCREEN PREVIEW: TELEMETRY DASHBOARD (1400px MAX CANVAS)</span>
+                    <span className="text-white/40">Breakpoint: Desktop & XL Grid</span>
+                  </div>
+
+                  {/* Visual Screen Mockup */}
+                  <div className="bg-[#141414] border border-white/10 p-4 font-mono text-[11px] text-white space-y-3">
+                    {/* Header Bar */}
+                    <div className="flex justify-between items-center bg-[#1a1a1a] p-2.5 border border-white/10">
+                      <div className="flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 bg-[#FF4D00] rounded-xs inline-block" />
+                        <span className="font-bold text-white tracking-wider">TASKFLOW / SPRINT 42</span>
+                        <span className="text-[9px] bg-[#22C55E]/15 text-[#22C55E] px-1.5 py-0.5 border border-[#22C55E]/30">ACTIVE</span>
+                      </div>
+                      <div className="flex gap-2">
+                        <span className="bg-white/10 text-white px-2 py-0.5 text-[10px]">VELOCITY: 85 PTS</span>
+                        <span className="bg-white text-black font-bold px-2 py-0.5 text-[10px]">EXPORT</span>
+                      </div>
+                    </div>
+
+                    {/* Interactive Controls Row */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2 text-[10px]">
+                      <div className="p-2.5 bg-[#0e0e0e] border border-[#22C55E]/30">
+                        <span className="text-[#22C55E] font-bold block mb-1">● LIVE STREAM ACTIVE</span>
+                        <span className="text-white/40 text-[9px]">Click to toggle real-time event pipeline</span>
+                      </div>
+                      <div className="p-2.5 bg-[#0e0e0e] border border-white/10">
+                        <span className="text-white/60 font-bold block mb-1">⚡ QUICK DISPATCH FORM</span>
+                        <span className="text-[#FF4D00] text-[9px]">Direct queue ingestion input</span>
+                      </div>
+                      <div className="p-2.5 bg-[#0e0e0e] border border-white/10">
+                        <span className="text-[#FF4D00] font-bold block mb-1">TARGET SLIDER: 85 PTS</span>
+                        <div className="w-full bg-white/20 h-1 mt-1.5"><div className="bg-[#FF4D00] h-1 w-[65%]" /></div>
+                      </div>
+                    </div>
+
+                    {/* Bento Row */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-[10px]">
+                      <div className="p-3 bg-[#0e0e0e] border border-white/10">
+                        <span className="text-white/40 text-[8px] uppercase block">Velocity SLA</span>
+                        <span className="text-[16px] font-bold text-white">94.2%</span>
+                        <span className="text-[#22C55E] text-[8px] block">+14.2% sprint</span>
+                      </div>
+                      <div className="p-3 bg-[#0e0e0e] border border-white/10">
+                        <span className="text-white/40 text-[8px] uppercase block">Active PRs</span>
+                        <span className="text-[16px] font-bold text-white">12 Pending</span>
+                        <span className="text-white/40 text-[8px] block">3 in review</span>
+                      </div>
+                      <div className="p-3 bg-[#0e0e0e] border border-white/10">
+                        <span className="text-white/40 text-[8px] uppercase block">Test Coverage</span>
+                        <span className="text-[16px] font-bold text-white">88.4%</span>
+                        <span className="text-emerald-400 text-[8px] block">142/142 Passing</span>
+                      </div>
+                      <div className="p-3 bg-[#0e0e0e] border border-white/10">
+                        <span className="text-white/40 text-[8px] uppercase block">Cluster Health</span>
+                        <span className="text-[16px] font-bold text-[#22C55E]">100% OK</span>
+                        <span className="text-white/40 text-[8px] block">0 Active Incidents</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono text-white/50 pt-2 border-t border-white/5">
+                    <span>📐 Grid Ratio: 4-Column Fluid Bento</span>
+                    <span>🎨 Palette: Charcoal #0E0E0E + Flare #FF4D00</span>
+                    <span>⚡ Features: Real-time dynamic sliders</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* SCREEN 2: GOOGLE DOCS WORKSPACE */}
+            {selectedScreenPreview === 'docs' && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="bg-[#090909] border border-white/15 p-4 rounded-sm">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-[10px] font-mono">
+                    <span className="text-[#4285F4] font-bold uppercase">SCREEN PREVIEW: GOOGLE WORKSPACE DOCS HUB (2-PANE MASTER-DETAIL)</span>
+                    <span className="text-white/40">API v1 & Drive v3 Connected</span>
+                  </div>
+
+                  <div className="bg-[#141414] border border-white/10 p-4 font-mono text-[11px] text-white">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                      {/* Left Pane (Drive Files) */}
+                      <div className="md:col-span-4 bg-[#0e0e0e] border border-white/10 p-3 space-y-2">
+                        <div className="flex justify-between items-center text-[9px] text-[#4285F4] font-bold pb-1.5 border-b border-white/10">
+                          <span>GOOGLE DRIVE DIRECTORY</span>
+                          <span>3 RFCs</span>
+                        </div>
+                        <div className="p-2 bg-[#4285F4]/10 border border-[#4285F4]/40 text-white text-[10px]">
+                          <div className="font-bold">📄 RFC-104: Event Stream</div>
+                          <div className="text-[8px] text-white/50">Updated 2h ago by Alex</div>
+                        </div>
+                        <div className="p-2 bg-white/[0.02] border border-white/5 text-white/70 text-[10px]">
+                          <div className="font-bold">📄 Sprint 42 Retrospective</div>
+                          <div className="text-[8px] text-white/40">Updated yesterday</div>
+                        </div>
+                        <div className="p-2 bg-white/[0.02] border border-white/5 text-white/70 text-[10px]">
+                          <div className="font-bold">📄 API Contract Gateway V2</div>
+                          <div className="text-[8px] text-white/40">Updated 3d ago</div>
+                        </div>
+                      </div>
+
+                      {/* Right Pane (Live Reader & Rest Append) */}
+                      <div className="md:col-span-8 bg-[#0e0e0e] border border-white/10 p-3 flex flex-col justify-between space-y-3">
+                        <div>
+                          <div className="flex justify-between items-center pb-2 border-b border-white/10">
+                            <div>
+                              <div className="font-bold text-white text-[12px]">RFC-104: Distributed Event Streaming Architecture</div>
+                              <div className="text-[9px] text-white/40">Doc ID: 1aBcD_9981 • Rev: 42 • Live Google Docs API</div>
+                            </div>
+                            <span className="text-[9px] font-bold bg-[#4285F4] text-white px-2 py-0.5">EDIT IN DOCS</span>
+                          </div>
+
+                          <div className="mt-2 text-[10px] text-white/70 space-y-1.5 leading-relaxed font-sans">
+                            <p className="font-mono text-[#4285F4] text-[9px] font-bold">1. ABSTRACT & SCOPE</p>
+                            <p>This technical specification outlines the transition from asynchronous polling to real-time distributed event streaming utilizing gRPC and high-throughput brokers.</p>
+                            <p className="font-mono text-[#4285F4] text-[9px] font-bold pt-1">2. ARCHITECTURAL TOPOLOGY</p>
+                            <p>Event producers emit typed payloads into partitioned topic queues with consumer group offsets.</p>
+                          </div>
+                        </div>
+
+                        <div className="pt-2 border-t border-white/10 flex justify-between items-center text-[9px] font-mono text-white/40">
+                          <span>Status: Bi-Directional Synchronized ✓</span>
+                          <span className="text-[#4285F4]">Append Decision Note [+ ]</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono text-white/50 pt-2 border-t border-white/5">
+                    <span>📐 Master-Detail Layout</span>
+                    <span>🔐 OAuth 2.0 Identity Bound</span>
+                    <span>📑 Auto-parsed markdown RFCs</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* SCREEN 3: BACKLOG & ISSUES */}
+            {selectedScreenPreview === 'backlog' && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="bg-[#090909] border border-white/15 p-4 rounded-sm">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-[10px] font-mono">
+                    <span className="text-[#FF4D00] font-bold uppercase">SCREEN PREVIEW: ENGINEERING BACKLOG & ISSUE TRIAGE</span>
+                    <span className="text-white/40">Filter & Hotkey Engine Active</span>
+                  </div>
+
+                  <div className="bg-[#141414] border border-white/10 p-3 font-mono text-[10px] text-white space-y-2">
+                    <div className="flex justify-between items-center bg-[#1a1a1a] p-2 border border-white/10">
+                      <div className="flex gap-2">
+                        <span className="px-2 py-0.5 bg-white/10 text-white">ALL PRIORITIES ▾</span>
+                        <span className="px-2 py-0.5 bg-white/10 text-white">SPRINT 42 ▾</span>
+                        <span className="px-2 py-0.5 bg-white/10 text-white">ALL ASSIGNEES ▾</span>
+                      </div>
+                      <span className="bg-[#FF4D00] text-white font-bold px-2 py-0.5">+ NEW TASK (C)</span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="p-2.5 bg-[#0e0e0e] border border-white/10 flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[#FF4D00] font-bold">TF-101</span>
+                          <span className="text-white font-sans text-[11px]">Migrate event dispatch pipeline to Kafka topic</span>
+                          <span className="text-[8px] bg-red-500/20 text-red-400 px-1 border border-red-500/30">HIGH</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="text-white/40">8 pts</span>
+                          <span className="text-white/70">@alex</span>
+                          <span className="bg-amber-500/20 text-amber-300 px-1.5 py-0.5 text-[9px]">IN_PROGRESS</span>
+                        </div>
+                      </div>
+
+                      <div className="p-2.5 bg-[#0e0e0e] border border-white/10 flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[#4285F4] font-bold">TF-102</span>
+                          <span className="text-white font-sans text-[11px]">Add OAuth2 scope verification for Google Docs v1</span>
+                          <span className="text-[8px] bg-blue-500/20 text-blue-400 px-1 border border-blue-500/30">DOCS</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="text-white/40">5 pts</span>
+                          <span className="text-white/70">@sarah</span>
+                          <span className="bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 text-[9px]">DONE</span>
+                        </div>
+                      </div>
+
+                      <div className="p-2.5 bg-[#0e0e0e] border border-white/10 flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <span className="text-white/60 font-bold">TF-103</span>
+                          <span className="text-white font-sans text-[11px]">Investigate intermittent WebSocket reconnect latency</span>
+                          <span className="text-[8px] bg-yellow-500/20 text-yellow-400 px-1 border border-yellow-500/30">BUG</span>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="text-white/40">3 pts</span>
+                          <span className="text-white/70">@david</span>
+                          <span className="bg-white/10 text-white/60 px-1.5 py-0.5 text-[9px]">TODO</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono text-white/50 pt-2 border-t border-white/5">
+                    <span>⚡ Instant table/card view switch</span>
+                    <span>🎯 Real-time subtask checklists</span>
+                    <span>🔍 Full-text multi-criteria search</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* SCREEN 4: TASK DETAIL CHRONO DRAWER */}
+            {selectedScreenPreview === 'task-detail' && (
+              <div className="space-y-4 animate-fade-in">
+                <div className="bg-[#090909] border border-white/15 p-4 rounded-sm">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-[10px] font-mono">
+                    <span className="text-white font-bold uppercase">SCREEN PREVIEW: TASK INSPECTION & TIME CHRONO</span>
+                    <span className="text-white/40">Deep Inspection Modal</span>
+                  </div>
+
+                  <div className="bg-[#141414] border border-white/10 p-4 font-mono text-[10px] text-white">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                      <div className="md:col-span-8 bg-[#0e0e0e] border border-white/10 p-3 space-y-2">
+                        <div className="text-[12px] font-bold text-white">TF-101: Migrate event dispatch pipeline to Kafka topic</div>
+                        <p className="text-[10px] text-white/70 font-sans leading-relaxed">
+                          Refactor telemetry pipeline from HTTP long-polling to partitioned Apache Kafka cluster with snappy compression.
+                        </p>
+                        <div className="pt-2 border-t border-white/10 text-[9px] text-[#4285F4] flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-[13px]">description</span>
+                          <span>Linked Spec: RFC-104 (Google Workspace Doc)</span>
+                        </div>
+                      </div>
+
+                      <div className="md:col-span-4 bg-[#0e0e0e] border border-white/10 p-3 space-y-2">
+                        <div className="text-[9px] text-[#FF4D00] font-bold uppercase">TIME TRACKING CHRONO</div>
+                        <div className="text-[16px] font-bold text-white">4h 30m / 8h Est</div>
+                        <div className="w-full bg-white/10 h-1.5"><div className="bg-[#FF4D00] h-1.5 w-[56%]" /></div>
+                        <div className="text-[8px] text-white/40">Logged today by @alex: +2h 15m</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono text-white/50 pt-2 border-t border-white/5">
+                    <span>⏱️ Micro-chrono time logger</span>
+                    <span>📑 Auto-linked Google Docs RFC</span>
+                    <span>🔄 Direct status state transitions</span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Design System & Visual Tokens */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-[#111111] border border-white/10 p-4">
+              <div className="text-[9px] font-mono font-bold text-[#FF4D00] uppercase tracking-[0.2em] mb-2">
+                COLOR TOKENS & CONTRAST
+              </div>
+              <div className="space-y-2 text-[11px] font-mono">
+                <div className="flex items-center justify-between p-1.5 bg-[#0e0e0e] border border-white/10">
+                  <span className="flex items-center gap-2"><span className="w-3 h-3 bg-[#0e0e0e] border border-white/20 inline-block" /> Canvas Base</span>
+                  <span className="text-white/50">#0E0E0E</span>
+                </div>
+                <div className="flex items-center justify-between p-1.5 bg-[#0e0e0e] border border-white/10">
+                  <span className="flex items-center gap-2"><span className="w-3 h-3 bg-[#FF4D00] inline-block" /> Primary Flare</span>
+                  <span className="text-[#FF4D00]">#FF4D00</span>
+                </div>
+                <div className="flex items-center justify-between p-1.5 bg-[#0e0e0e] border border-white/10">
+                  <span className="flex items-center gap-2"><span className="w-3 h-3 bg-[#4285F4] inline-block" /> Docs Blue</span>
+                  <span className="text-[#4285F4]">#4285F4</span>
+                </div>
+                <div className="flex items-center justify-between p-1.5 bg-[#0e0e0e] border border-white/10">
+                  <span className="flex items-center gap-2"><span className="w-3 h-3 bg-[#22C55E] inline-block" /> Success Emerald</span>
+                  <span className="text-[#22C55E]">#22C55E</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#111111] border border-white/10 p-4">
+              <div className="text-[9px] font-mono font-bold text-[#4285F4] uppercase tracking-[0.2em] mb-2">
+                TYPOGRAPHY SCALE
+              </div>
+              <div className="space-y-2 text-[11px]">
+                <div className="p-1.5 bg-[#0e0e0e] border border-white/10 font-serif italic text-white text-[14px]">
+                  Playfair / Serif Headings
+                </div>
+                <div className="p-1.5 bg-[#0e0e0e] border border-white/10 font-sans text-white text-[12px]">
+                  Inter / Clean Body Copy
+                </div>
+                <div className="p-1.5 bg-[#0e0e0e] border border-white/10 font-mono text-white text-[11px]">
+                  JetBrains Mono / Telemetry & Keys
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-[#111111] border border-white/10 p-4">
+              <div className="text-[9px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em] mb-2">
+                RESPONSIVE BREAKPOINTS
+              </div>
+              <div className="space-y-2 text-[11px] font-mono">
+                <div className="flex justify-between p-1.5 bg-[#0e0e0e] border border-white/10">
+                  <span className="text-white">Mobile View</span>
+                  <span className="text-white/40">&lt; 640px (1-Col)</span>
+                </div>
+                <div className="flex justify-between p-1.5 bg-[#0e0e0e] border border-white/10">
+                  <span className="text-white">Tablet & Laptop</span>
+                  <span className="text-white/40">768px - 1024px</span>
+                </div>
+                <div className="flex justify-between p-1.5 bg-[#0e0e0e] border border-white/10">
+                  <span className="text-white">Desktop & XL</span>
+                  <span className="text-[#22C55E]">1400px Max Fluid</span>
+                </div>
               </div>
             </div>
           </div>
